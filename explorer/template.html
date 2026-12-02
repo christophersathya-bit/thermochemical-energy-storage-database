@@ -167,7 +167,7 @@ footer{color:var(--muted);font-size:.84rem;display:grid;gap:6px;max-width:90ch}
     <div class="fgroup"><label class="label" for="frel">Heat needed at (°C, optional)</label><input type="number" id="frel" value="40" min="0" max="2000"><span class="small muted">Minimum discharge temperature, e.g. 40 °C for floor heating, 60 °C for hot water.</span></div>
     <div class="fgroup"><span class="label">Rank by</span><div class="seg" role="group"><button type="button" id="r-vol" aria-pressed="true">Volume (GJ/m³)</button><button type="button" id="r-grav" aria-pressed="false">Mass (MJ/kg)</button></div></div>
     <div class="fgroup"><span class="label">System</span><div class="seg" role="group"><button type="button" id="s-closed" aria-pressed="true">Closed</button><button type="button" id="s-open" aria-pressed="false">Open (ambient air)</button></div></div>
-    <div class="fgroup"><label class="label" for="fprice">Max material cost (€/kWh, optional)</label><input type="number" id="fprice" placeholder="any" min="0" step="0.5"><span class="small muted">Only 7 salts have a sourced price; others are kept and flagged.</span></div>
+    <div class="fgroup"><label class="label" for="fprice">Max material cost (€/kWh, optional)</label><input type="number" id="fprice" placeholder="any" min="0" step="0.5"><span class="small muted">Few materials have a sourced price; others are kept and flagged.</span></div>
     <label class="check"><input type="checkbox" id="fsafe"> Exclude GHS "Danger" materials and toxic working fluids</label>
     <label class="check"><input type="checkbox" id="fver"> Only entries checked against a source</label>
     <label class="check"><input type="checkbox" id="fdemo"> Exclude gas-phase reactions (industrial only)</label>
@@ -189,7 +189,7 @@ const GROUPS = [
   {k:"hyd", name:"Salt hydrates", c:"--g1", m:["Salt hydrate dehydration"]},
   {k:"comp", name:"Composites", c:"--g2", m:["Salt in porous matrix"]},
   {k:"sorp", name:"Absorption & adsorption", c:"--g3", m:["Liquid absorption","Physical adsorption"]},
-  {k:"hc", name:"Hydroxides & carbonates", c:"--g4", m:["Hydroxide dehydration","Carbonate decarbonation"]},
+  {k:"hc", name:"Hydroxides, carbonates & sulfates", c:"--g4", m:["Hydroxide dehydration","Carbonate decarbonation","Sulfate decomposition"]},
   {k:"redox", name:"Oxides & hydrides", c:"--g5", m:["Metal oxide redox","Metal hydride"]},
   {k:"gas", name:"Ammoniates & gas-phase", c:"--g6", m:["Ammoniation","Gas-phase reaction"]},
 ];
@@ -271,7 +271,7 @@ const COLS = [
   {k:"cmp", t:"", w:1},
   {k:"id", t:"ID"}, {k:"name", t:"Material"}, {k:"group", t:"Group"},
   {k:"T_operating_C", t:"T °C", num:1}, {k:"ED_vol_GJ_m3", t:"GJ/m³", num:1}, {k:"ED_vol_basis", t:"basis"},
-  {k:"ED_grav_MJ_kg", t:"MJ/kg", num:1}, {k:"price_EUR_kWh", t:"€/kWh", num:1}, {k:"cyclability", t:"Cycling"},
+  {k:"ED_grav_MJ_kg", t:"MJ/kg", num:1}, {k:"price_EUR_kWh", t:"€/kWh", num:1}, {k:"cyclability", t:"Cycling"}, {k:"cycles_tested", t:"Cycles", num:1}, {k:"thermal_conductivity_W_mK", t:"k W/mK", num:1},
   {k:"GHS_signal_word", t:"Hazard"}, {k:"verification", t:"Source check"}];
 $("thead").innerHTML = COLS.map(c=>`<th class="${c.num?"num":""}" data-k="${c.k}" scope="col">${c.t}</th>`).join("");
 $("thead").addEventListener("click", e=>{const th=e.target.closest("th"); if(!th||th.dataset.k==="cmp") return; const k=th.dataset.k; S.sort = {k, dir: S.sort.k===k ? -S.sort.dir : (["name","id","group","ED_vol_basis","cyclability","verification","GHS_signal_word"].includes(k)?1:-1)}; render();});
@@ -285,7 +285,7 @@ function table(rows){
     <td class="mono">${d.id}</td><td>${esc(d.name)}</td>
     <td style="white-space:nowrap"><span class="row" style="gap:6px;flex-wrap:nowrap"><span class="dot" style="background:var(${groupOf(d.mechanism).c})"></span><span class="small">${groupOf(d.mechanism).name}</span></span></td>
     <td class="num">${fmt(d.T_operating_C,0)}</td><td class="num">${fmt(d.ED_vol_GJ_m3)}</td><td class="small muted">${esc(d.ED_vol_basis||"")}</td>
-    <td class="num">${fmt(d.ED_grav_MJ_kg)}</td><td class="num">${fmt(d.price_EUR_kWh)}</td><td class="small">${esc(d.cyclability||"")}</td>
+    <td class="num">${fmt(d.ED_grav_MJ_kg)}</td><td class="num">${fmt(d.price_EUR_kWh)}</td><td class="small">${esc(d.cyclability||"")}</td><td class="num">${fmt(d.cycles_tested,0)}</td><td class="num">${fmt(d.thermal_conductivity_W_mK,3)}</td>
     <td>${hazPill(d)}</td><td>${verPill(d)}</td></tr>`).join("");
   $("count").textContent = `${rows.length} of ${DATA.length}`;
 }
@@ -304,10 +304,11 @@ function warnings(d, opts={}){
   if(d.LD50_mg_kg!=null && d.LD50_mg_kg<500) w.push(["bad", `Oral LD50 ${d.LD50_mg_kg} mg/kg (rat)`]);
   if(d.DRH_pct!=null) w.push([opts.open?"bad":"warn", `Deliquesces above ${d.DRH_pct} % relative humidity at 25 °C${opts.open?" (risk in an open system)":""}`]);
   if(d.main_issue) w.push(["warn", `Known issue: ${d.main_issue}`]);
-  if(d.cyclability==="poor") w.push(["bad","Poor cycling stability reported"]);
+  if(d.cycling_note) w.push([d.cyclability==="poor"?"bad":(d.capacity_retention_pct!=null&&d.capacity_retention_pct>=95?"ok":"warn"), "Cycling: "+d.cycling_note]);
+  else if(d.cyclability==="poor") w.push(["bad","Poor cycling stability reported"]);
   else if(!d.cyclability || d.cyclability==="unknown") w.push(["warn","Cycling stability not reported"]);
-  if(/T_eq at 1 bar/.test(d.T_basis||"")) w.push(["warn","Temperature is the 1-bar equilibrium value; practical charging needs a margin above it"]);
-  if(/heat-release T/.test(d.T_basis||"")) w.push(["warn","Only the heat-release temperature is reported; charging temperature unknown"]);
+  if(/T_eq at 1 bar|turning T at 1 bar/.test(d.T_basis||"")) w.push(["warn","Temperature is the 1-bar equilibrium (turning) value; practical charging needs a margin above it"]);
+  if(/heat-release/.test(d.T_basis||"")) w.push(["warn","Only the heat-release temperature is reported; charging temperature unknown"]);
   if(!verified(d)) w.push(["warn","Data not yet re-checked against the primary source"]);
   if(d.price_EUR_kWh!=null) w.push([d.price_EUR_kWh>15?"warn":"ok", `Material cost ≈ €${fmt(d.price_EUR_kWh)} per kWh stored (2017 bulk price; DOE target for the full composite: < $15/kWh)`]);
   return w;
@@ -321,6 +322,7 @@ function detail(d){
     ["ΔH (reaction)",d.dH_kJ_mol_rxn!=null?`${fmt(d.dH_kJ_mol_rxn,1)} kJ/mol`:"–"],["ΔS (reaction)",d.dS_J_molK_rxn!=null?`${fmt(d.dS_J_molK_rxn,1)} J/(mol·K)`:"–"],
     ["Density (discharged)",d.density_discharged_g_cm3!=null?`${fmt(d.density_discharged_g_cm3)} g/cm³`:"–"],["Cp at 298 K",d.Cp298_discharged_J_kgK!=null?`${fmt(d.Cp298_discharged_J_kgK,0)} J/(kg·K)`:"–"],
     ["Volume change",d.volume_decrease_pct!=null?`−${fmt(d.volume_decrease_pct,0)} %`:(d.volume_change_calc_pct!=null?`${fmt(d.volume_change_calc_pct,0)} % (calc.)`:"–")],["Deliquescence RH",d.DRH_pct!=null?`${fmt(d.DRH_pct,0)} %`:"–"],
+    ["Cycles tested",d.cycles_tested!=null?`${fmt(d.cycles_tested,0)}${d.capacity_retention_pct!=null?` · ${fmt(d.capacity_retention_pct,0)} % retained`:""}`:"–"],["Thermal conductivity",d.thermal_conductivity_W_mK!=null?`${fmt(d.thermal_conductivity_W_mK,3)} W/(m·K)`:"–"],
     ["Price",d.price_EUR_kg!=null?`€${fmt(d.price_EUR_kg)}/kg · €${fmt(d.price_EUR_kWh)}/kWh`:"not sourced"],["Cycling",d.cyclability||"–"],["Working gas",d.working_gas||"–"],["Oral LD50",d.LD50_mg_kg!=null?`${fmt(d.LD50_mg_kg,0)} mg/kg`:"–"]];
   el.innerHTML = `<div class="charthead"><div><span class="label">${d.id} · ${esc(g.name)} · ${esc(d.mechanism)}</span><h2>${esc(d.name)}</h2></div><div class="row">${verPill(d)} ${hazPill(d)} <button class="btn ghost" type="button" id="closedetail">Close</button></div></div>
     <div class="reaction">${esc(d.reaction)}</div>
@@ -336,7 +338,7 @@ function compare(){
   const el=$("compare"); const ds=[...S.cmp].map(id=>DATA.find(d=>d.id===id)).filter(Boolean);
   $("cmpnote").textContent = ds.length? `${ds.length} selected (max 4).` : "Tick up to 4 rows in the table.";
   if(ds.length<2){el.hidden=true; return;}
-  const rows=[["Group",d=>groupOf(d.mechanism).name],["Reaction",d=>d.reaction],["Storage T, °C",d=>fmt(d.T_operating_C,0)],["Heat release T, °C",d=>fmt(d.T_release_C,0)],["GJ/m³",d=>`${fmt(d.ED_vol_GJ_m3)} (${d.ED_vol_basis||"–"})`],["MJ/kg",d=>fmt(d.ED_grav_MJ_kg)],["ΔH, kJ/mol",d=>fmt(d.dH_kJ_mol_rxn,1)],["€/kWh (2017)",d=>fmt(d.price_EUR_kWh)],["Deliquescence RH, %",d=>fmt(d.DRH_pct,0)],["Cycling",d=>d.cyclability||"–"],["Hazard",d=>d.GHS_signal_word||"–"],["Main issue",d=>d.main_issue||"–"],["Source check",d=>verified(d)?"yes":"no"]];
+  const rows=[["Group",d=>groupOf(d.mechanism).name],["Reaction",d=>d.reaction],["Storage T, °C",d=>fmt(d.T_operating_C,0)],["Heat release T, °C",d=>fmt(d.T_release_C,0)],["GJ/m³",d=>`${fmt(d.ED_vol_GJ_m3)} (${d.ED_vol_basis||"–"})`],["MJ/kg",d=>fmt(d.ED_grav_MJ_kg)],["ΔH, kJ/mol",d=>fmt(d.dH_kJ_mol_rxn,1)],["€/kWh (2017)",d=>fmt(d.price_EUR_kWh)],["Deliquescence RH, %",d=>fmt(d.DRH_pct,0)],["Cycling",d=>d.cyclability||"–"],["Cycles tested",d=>d.cycles_tested!=null?fmt(d.cycles_tested,0)+(d.capacity_retention_pct!=null?" ("+fmt(d.capacity_retention_pct,0)+" % retained)":""):"–"],["k, W/(m·K)",d=>fmt(d.thermal_conductivity_W_mK,3)],["Hazard",d=>d.GHS_signal_word||"–"],["Main issue",d=>d.main_issue||"–"],["Source check",d=>verified(d)?"yes":"no"]];
   el.innerHTML = `<h2 style="margin-bottom:8px">Comparison</h2><div class="tablewrap"><table><thead><tr><th scope="col"></th>${ds.map(d=>`<th scope="col">${d.id} ${esc(d.name)}</th>`).join("")}</tr></thead><tbody>${rows.map(([k,f])=>`<tr style="cursor:default"><th scope="row" style="cursor:default">${k}</th>${ds.map(d=>`<td>${esc(f(d))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   el.hidden=false;
 }
@@ -359,7 +361,7 @@ function find(){
     if($("fver").checked && !verified(d)){why.ver++; continue;}
     if(pmax!=null && d.price_EUR_kWh!=null && d.price_EUR_kWh>pmax){why.price++; continue;}
     if(d.T_operating_C==null){ noT.push(d); continue; }
-    const chargeT = /heat-release T/.test(d.T_basis||"") ? null : d.T_operating_C;
+    const chargeT = /heat-release/.test(d.T_basis||"") ? null : d.T_operating_C;
     if(chargeT!=null && chargeT > src-10){why.hot++; continue;}
     if(chargeT==null && d.T_operating_C > src-10){why.hot++; continue;}
     if(rel!=null && d.T_release_C!=null && d.T_release_C < rel){why.rel++; continue;}
