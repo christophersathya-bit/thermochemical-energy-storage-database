@@ -1,0 +1,11 @@
+salt,salt_ED_kJ_kg,salt_peak_T_C,composite,composite_ED_kJ_kg,composite_peak_T_C,ref_in_paper
+MgSO4,1220,108,MgSO4-activated carbon,920,90,[7]
+MgCl2-CaCl2,714,134,MgCl2/CaCl2-zeolites,918,118,[62]
+CaCl2,1680,88,BNTC-CaCl2,854.5,80.9,[30]
+LiCl,569,102,BNTC-LiCl,704.2,83,[30]
+SrCl2,1372,135.2,BNTC-SrCl2,778.6,112,[30]
+LiOH,1440,100,LiOH-EG,1120,92,[46]
+LiOH-LiCl,1370,105,LiOH/LiCl-EG,1100,90,[61]
+MgCl2,1675,122,MgCl2-zeolites,1368,85,[63]
+LiOH,1440,100,LiOH-BC1,1285.4,88,[64]
+SrBr2,952.7,90,SrBr2-graphite,798,85,[20]

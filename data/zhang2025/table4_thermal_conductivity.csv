@@ -1,0 +1,13 @@
+salt,salt_k_W_mK,composite,composite_k_W_mK,ref_in_paper
+LiCl,0.58,LiCl-BNTC,2.2,[30]
+CaCl2,0.13,CaCl2-silicon carbide,150,[35]
+MgSO4,0.061,MgSO4-MXene,2.32,[37]
+LiOH,0.525,LiOH-EG,1.26,[61]
+SrBr2,0.399,SrBr2/carbon graphite,2.3,[20]
+LiCl,0.58,LiCl-EG,2.83,[71]
+SrBr2,0.65,SrBr2-AC/ENG,2.5,[72]
+SrBr2,0.399,SrBr2-EG,7.97,[73]
+Na2SO4,0.544,Na2SO4-EG,3.643,[74]
+MgSO4,0.061,MgSO4-EG,0.739,[19]
+MgSO4,0.061,MgSO4-zeolites,0.4,[75]
+DSP,0.674,DSP/CNF-EG,2.486,[76]
