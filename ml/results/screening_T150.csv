@@ -1,15 +1,33 @@
 id,name,group,T_operating_C,ED_vol_GJ_m3,ED_grav_MJ_kg,cyclability,main_issue,score
-S09,Lithium hydroxide monohydrate,Salt hydrates,120.0,2.75,1.5,moderate,cost,0.761
-S04,Sodium carbonate decahydrate,Salt hydrates,91.339,2.716,1.861,moderate,low melting point of hydrate (~32 C),0.747
-S03,Copper sulfate pentahydrate,Salt hydrates,124.157,2.744,1.198,moderate,cost,0.735
-S01,Magnesium sulfate heptahydrate,Salt hydrates,105.093,2.288,1.362,poor,slow hydration / agglomeration,0.564
-S07,Magnesium chloride hexahydrate,Salt hydrates,104.0,1.93,1.237,poor,HCl release / deliquescence,0.497
-S11,Lithium bromide monohydrate,Salt hydrates,110.0,2.01,0.753,unknown,price,0.497
-P01,Zeolite 13X - water,Sorption,180.0,0.637,,very good,low energy density / high charging T,0.443
-S12,Calcium chloride dihydrate,Salt hydrates,111.0,1.54,0.837,unknown,deliquescence / higher hydrates,0.439
+S09,Lithium hydroxide monohydrate,Salt hydrates,120.0,2.75,1.5,moderate,cost,0.735
+S04,Sodium carbonate decahydrate,Salt hydrates,91.339,2.716,1.861,moderate,low melting point of hydrate (~32 C),0.722
+S03,Copper sulfate pentahydrate,Salt hydrates,124.157,2.744,1.198,moderate,cost,0.709
+S30,Zinc nitrate hexahydrate,Salt hydrates,105.0,2.941,1.422,unknown,melts 36-44 C,0.668
+S22,Calcium bromide hexahydrate,Salt hydrates,105.0,2.635,1.148,unknown,melts 38.2 C,0.597
+S23,Calcium chloride hexahydrate,Salt hydrates,105.0,2.164,1.264,unknown,melts 29 C,0.545
+S27,Lithium nitrate trihydrate,Salt hydrates,105.0,2.088,1.346,unknown,melts 29.9 C,0.544
+S01,Magnesium sulfate heptahydrate,Salt hydrates,105.093,2.288,1.362,poor,slow hydration / agglomeration,0.543
+S29,Sodium thiosulfate pentahydrate,Salt hydrates,105.0,1.904,1.127,unknown,melts 48 C,0.495
+S07,Magnesium chloride hexahydrate,Salt hydrates,104.0,1.93,1.237,poor,HCl release / deliquescence,0.479
+S11,Lithium bromide monohydrate,Salt hydrates,110.0,2.01,0.753,unknown,price,0.478
+P01,Zeolite 13X - water,Sorption,180.0,0.637,,very good,low energy density / high charging T,0.437
+S12,Calcium chloride dihydrate,Salt hydrates,111.0,1.54,0.837,unknown,deliquescence / higher hydrates,0.424
 A01,Strontium chloride ammoniate,Ammoniates,92.0,,1.631,good,NH3 toxicity,0.419
-P03,Sodium hydroxide - water,Sorption,95.0,0.576,,good,corrosive liquid,0.332
-P02,Silica gel - water,Sorption,90.0,0.18,,very good,low energy density,0.326
-L02,LiBr-H2O absorption (with crystallization),Sorption,93.0,1.4,,unknown,,0.299
+S21,Aluminium sulfate octadecahydrate,Salt hydrates,105.0,1.408,0.832,unknown,moderate (screening),0.396
+S26,Lanthanum nitrate hexahydrate,Salt hydrates,105.0,1.411,0.601,unknown,melts 40 C,0.371
+P03,Sodium hydroxide - water,Sorption,95.0,0.576,,good,corrosive liquid,0.327
+P02,Silica gel - water,Sorption,90.0,0.18,,very good,low energy density,0.324
+S25,Potassium hydroxide dihydrate,Salt hydrates,105.0,1.004,0.522,unknown,melts 33 C / corrosive,0.308
+S28,Magnesium bromide hexahydrate,Salt hydrates,105.0,0.994,0.497,unknown,,0.304
+L02,LiBr-H2O absorption (with crystallization),Sorption,93.0,1.4,,unknown,,0.285
 S19,Strontium bromide monohydrate,Salt hydrates,210.0,,0.271,good,cost,0.269
-L08,LiBr-C2H5OH absorption (with crystallization),Sorption,95.0,0.2,,unknown,,0.127
+O08,Lithium peroxide,Metal oxides,145.0,,0.746,unknown,screening value only,0.262
+X22,LiOH in Expanded graphite,Sorption,92.0,,1.12,unknown,,0.214
+X21,SrCl2 in BNTC,Sorption,112.0,,0.779,unknown,,0.21
+X23,LiOH/LiCl in Expanded graphite,Sorption,90.0,,1.1,unknown,,0.208
+S24,Cerium sulfate tetrahydrate,Salt hydrates,105.0,0.562,0.144,unknown,low energy density,0.207
+H05,Manganese hydroxide,Hydroxides,190.0,,0.754,unknown,screening value only,0.204
+C05,Zinc carbonate,Carbonates,120.0,,0.545,unknown,screening value only,0.199
+X18,MgSO4 in Activated carbon,Sorption,90.0,,0.92,unknown,,0.189
+O09,Magnesium peroxide,Metal oxides,205.0,,0.381,unknown,screening value only,0.139
+L08,LiBr-C2H5OH absorption (with crystallization),Sorption,95.0,0.2,,unknown,,0.126

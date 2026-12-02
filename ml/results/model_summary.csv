@@ -1,7 +1,7 @@
 model,target,MAE,R2 / accuracy
-Linear regression,T_eq [°C],287.82169638476597,0.22977546449257424
+Linear regression,T_eq [°C],287.8216963847661,0.22977546449257402
 Random forest,T_eq [°C],115.22710166666569,0.8695889013491341
-Gaussian process,T_eq [°C],88.93466106558657,0.9048484263561127
-Linear regression,ED_grav [MJ/kg],0.6531290965589698,0.61488560983377
+Gaussian process,T_eq [°C],88.93446436917061,0.9048488427146508
+Linear regression,ED_grav [MJ/kg],0.6531290965589698,0.6148856098337699
 Random forest,ED_grav [MJ/kg],0.7556983333333351,0.4515106803714207
-Random forest,material group (accuracy),,0.8333333333333334
+Random forest,material group (accuracy),,0.8390804597701149
