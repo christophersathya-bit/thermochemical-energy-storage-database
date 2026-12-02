@@ -47,3 +47,16 @@ ferric oxide,518696,Warning,Irritant/Environmental Hazard,
 "manganese(II,III) oxide",90479253,Warning,Irritant/Health Hazard,
 methanol,887,Danger,Flammable/Acute Toxic/Health Hazard,H225 H301 H311 H331 H370
 ethanol,702,Danger,Flammable,H225
+manganese(II) hydroxide,73965,Warning,Irritant,
+nickel(II) hydroxide,61534,Danger,Irritant/Health Hazard/Environmental Hazard,H302 H315 H317 H332 H334 H341 H350 H360 H372 H400 H410
+zinc hydroxide,9812759,Warning,Irritant/Environmental Hazard,H400 H411
+vanadium pentoxide,14814,Danger,Acute Toxic/Health Hazard/Environmental Hazard,H301 H330 H335 H341 H350 H361 H362 H372 H411
+lithium peroxide,25489,Danger,Oxidizer/Corrosive,H272 H314 H318
+magnesium peroxide,61745,Danger,Oxidizer/Corrosive,H272 H314
+zinc carbonate,19005,Warning,Environmental Hazard,H400 H411
+manganese(II) sulfate,24580,Warning,Health Hazard/Environmental Hazard,H373 H411
+iron(II) sulfate,24393,Warning,Irritant,H302 H315 H319
+cobalt(II) sulfate,24965,Danger,Irritant/Health Hazard/Environmental Hazard,H302 H317 H334 H341 H350 H360 H400 H410
+zinc sulfate,24424,Danger,Corrosive/Irritant/Environmental Hazard,H302 H318 H400 H410
+nickel(II) sulfate,24586,Danger,Irritant/Health Hazard/Environmental Hazard,H302 H315 H317 H332 H334 H341 H350 H360 H372 H400 H410
+calcium oxalate,33005,Warning,Irritant,H302 H312

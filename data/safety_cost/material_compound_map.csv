@@ -80,3 +80,46 @@ O06,"manganese(II,III) oxide",storage material
 L06,methanol,working fluid
 L07,methanol,working fluid
 L08,ethanol,working fluid
+X18,magnesium sulfate,storage material
+X19,calcium chloride,storage material
+X20,lithium chloride,storage material
+X21,strontium chloride,storage material
+X22,lithium hydroxide,storage material
+X23,lithium hydroxide,storage material
+X24,lithium hydroxide,storage material
+X25,strontium bromide,storage material
+X26,potassium carbonate,storage material
+X27,calcium chloride,storage material
+X28,magnesium chloride,storage material
+X29,calcium chloride,storage material
+X30,lithium chloride,storage material
+X31,potassium carbonate,storage material
+X32,magnesium sulfate,storage material
+X33,strontium bromide,storage material
+X34,strontium bromide,storage material
+X35,calcium chloride,storage material
+X36,potassium carbonate,storage material
+X37,calcium oxalate,storage material
+X38,lithium chloride,storage material
+H05,manganese(II) hydroxide,storage material
+H06,nickel(II) hydroxide,storage material
+H07,zinc hydroxide,storage material
+O07,vanadium pentoxide,storage material
+O08,lithium peroxide,storage material
+O09,magnesium peroxide,storage material
+C05,zinc carbonate,storage material
+D01,magnesium sulfate,storage material
+D02,manganese(II) sulfate,storage material
+D03,iron(II) sulfate,storage material
+D04,cobalt(II) sulfate,storage material
+D05,copper(II) sulfate,storage material
+D06,zinc sulfate,storage material
+D07,nickel(II) sulfate,storage material
+X23,lithium chloride,storage material
+D01,sulfur trioxide,working fluid
+D02,sulfur trioxide,working fluid
+D03,sulfur trioxide,working fluid
+D04,sulfur trioxide,working fluid
+D05,sulfur trioxide,working fluid
+D06,sulfur trioxide,working fluid
+D07,sulfur trioxide,working fluid
