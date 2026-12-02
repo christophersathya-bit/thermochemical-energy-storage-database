@@ -62,7 +62,12 @@ CREATE TABLE IF NOT EXISTS reactions (
     main_issue          TEXT,
     verification        TEXT,
     source_location     TEXT,
-    notes               TEXT
+    notes               TEXT,
+    cycles_tested       REAL,
+    capacity_retention_pct REAL,
+    cycling_note        TEXT,
+    thermal_conductivity_W_mK REAL,
+    thermal_conductivity_note TEXT
 );
 
 CREATE TABLE IF NOT EXISTS reaction_references (
