@@ -11,7 +11,7 @@ KEEP = ["id", "name", "family", "subfamily", "mechanism", "working_gas", "reacti
         "ED_grav_MJ_kg", "ED_vol_GJ_m3", "ED_vol_basis", "ED_bed_GJ_m3", "volume_decrease_pct", "volume_change_calc_pct",
         "DRH_pct", "cyclability", "main_issue", "ref_ids", "verification", "source_location", "hazard_compound",
         "GHS_signal_word", "GHS_pictograms", "GHS_H_statements", "working_fluid_hazard", "price_EUR_kg", "price_EUR_kWh",
-        "LD50_mg_kg"]
+        "LD50_mg_kg", "cycles_tested", "capacity_retention_pct", "cycling_note", "thermal_conductivity_W_mK", "thermal_conductivity_note"]
 
 
 def main():

@@ -81,7 +81,9 @@ def main():
                 M_left_g_mol=M, density_left_g_cm3=rho,
                 ED_grav_MJ_kg=edg, ED_vol_GJ_m3=edv, ED_grav_kWh_kg=edg / 3.6 if pd.notna(edg) else np.nan,
             )
-        if r["data_mode"] == "calc":
+        if pd.notna(r.get("T_basis_note", np.nan)) and str(r.get("T_basis_note")).strip():
+            d["T_basis"] = r["T_basis_note"]
+        elif r["data_mode"] == "calc":
             d["T_basis"] = "T_eq at 1 bar reactive gas (298 K data)" if pd.isna(r["T_charge_C_lit"]) else "typical operating T"
         elif "20 mbar" in str(r["notes"]):
             d["T_basis"] = "dehydration T at 20 mbar water vapour"
@@ -100,6 +102,8 @@ def main():
             "temperature_class", "M_left_g_mol", "density_left_g_cm3", "ED_grav_MJ_kg", "ED_grav_kWh_kg",
             "ED_vol_GJ_m3", "ED_vol_basis", "ED_bed_GJ_m3", "T_release_C", "volume_decrease_pct", "DRH_pct", "cyclability", "main_issue", "ref_ids", "verification", "source_location", "notes"]
     out = out[keep].round(3)
+    extra = ["cycles_tested", "capacity_retention_pct", "cycling_note", "thermal_conductivity_W_mK", "thermal_conductivity_note"]
+    out = out.merge(rx[["id"] + [c for c in extra if c in rx]], on="id", how="left")
     out.to_csv(DATA / "tces_database.csv", index=False)
     print(out[["id", "name", "T_operating_C", "ED_grav_MJ_kg", "ED_vol_GJ_m3", "temperature_class"]].to_string())
 

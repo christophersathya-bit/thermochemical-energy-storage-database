@@ -24,13 +24,14 @@ GROUPS = {
     "Ammoniates":     ("#008300", "P"),
     "Gas-phase":      ("#6250d6", "X"),
     "Sorption":       ("#e34948", "h"),
+    "Sulfates":       ("#7a5c2e", "p"),
 }
 MECH2GROUP = {
     "Salt hydrate dehydration": "Salt hydrates", "Hydroxide dehydration": "Hydroxides",
     "Carbonate decarbonation": "Carbonates", "Metal oxide redox": "Metal oxides",
     "Metal hydride": "Metal hydrides", "Ammoniation": "Ammoniates",
     "Gas-phase reaction": "Gas-phase", "Physical adsorption": "Sorption", "Liquid absorption": "Sorption",
-    "Salt in porous matrix": "Sorption",
+    "Salt in porous matrix": "Sorption", "Sulfate decomposition": "Sulfates",
 }
 INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 

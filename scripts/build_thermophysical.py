@@ -81,11 +81,13 @@ def main():
         for tag, x in (("discharged", dis), ("charged", chg)):
             d[f"Cp298_{tag}_J_kgK"] = cp298.loc[x, "Cp_J_kgK"] if x in cp298.index else np.nan
         d["Cp_source"] = "NIST-JANAF 298.15 K" if any(x in cp298.index for x in (dis, chg) if x) else ""
-        d["thermal_conductivity_W_mK"] = np.nan
-        d["thermal_conductivity_note"] = K_SALT_HYDRATES if r.mechanism == "Salt hydrate dehydration" else ""
+        kk = r.get("thermal_conductivity_W_mK", np.nan)
+        d["thermal_conductivity_W_mK"] = kk
+        d["thermal_conductivity_note"] = (r.get("thermal_conductivity_note") if pd.notna(kk) else
+                                          (K_SALT_HYDRATES if r.mechanism == "Salt hydrate dehydration" else ""))
         for c in ["dH_kJ_mol_rxn", "dS_J_molK_rxn", "nu_gas", "dH_kJ_per_mol_gas", "T_eq_C", "T_operating_C", "T_basis",
                   "T_release_C", "temperature_class", "ED_grav_MJ_kg", "ED_grav_kWh_kg", "ED_vol_GJ_m3", "ED_vol_basis",
-                  "ED_bed_GJ_m3", "volume_decrease_pct", "DRH_pct", "cyclability", "main_issue", "ref_ids",
+                  "ED_bed_GJ_m3", "volume_decrease_pct", "DRH_pct", "cyclability", "cycles_tested", "capacity_retention_pct", "cycling_note", "main_issue", "ref_ids",
                   "verification", "source_location"]:
             d[c] = r[c]
         if pd.notna(d["density_discharged_g_cm3"]) and pd.notna(d["density_charged_g_cm3"]) and pd.isna(d["volume_decrease_pct"]) and left:
