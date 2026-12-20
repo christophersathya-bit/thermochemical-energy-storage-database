@@ -5,6 +5,8 @@ comparative plots, a classification scheme, a 1D transient reactor model, an Ope
 and machine-learning models. Thermodynamic data come from NIST-JANAF tables and open-access papers; every entry
 carries its source and a verification status.
 
+> 📘 **Plain-language guides, worked examples and calculators using this data:** [Heat Storage Hub](https://heatstoragehub.blogspot.com/) blog.
+
 ## ⭐ Where is the material database?
 
 | What you need | File |
