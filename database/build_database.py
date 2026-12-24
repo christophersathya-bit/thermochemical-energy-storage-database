@@ -33,6 +33,9 @@ def build():
     # tables copied verbatim from Kiyabu et al. 2026 (Mater. Horiz.) -> paper_<name> tables
     for f in sorted((ROOT / "data" / "kiyabu2026").glob("*.csv")):
         pd.read_csv(f).to_sql("kiyabu2026_" + f.stem, con, if_exists="replace", index=False)
+    proto = ROOT / "data" / "kalaiselvam2014" / "table6_3_task32_prototypes.csv"
+    if proto.exists():  # IEA SHC Task 32 prototypes (system level)
+        pd.read_csv(proto).to_sql("prototypes", con, if_exists="replace", index=False)
     con.commit()
     n = con.execute("SELECT COUNT(*) FROM reactions").fetchone()[0]
     print(f"Built {DB.name}: {n} reactions, {len(sp)} species, {len(refs)} references")
