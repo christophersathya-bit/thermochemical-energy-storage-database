@@ -11,7 +11,7 @@ KEEP = ["id", "name", "family", "subfamily", "mechanism", "working_gas", "reacti
         "ED_grav_MJ_kg", "ED_vol_GJ_m3", "ED_vol_basis", "ED_bed_GJ_m3", "volume_decrease_pct", "volume_change_calc_pct",
         "DRH_pct", "cyclability", "main_issue", "ref_ids", "verification", "source_location", "hazard_compound",
         "GHS_signal_word", "GHS_pictograms", "GHS_H_statements", "working_fluid_hazard", "price_EUR_kg", "price_EUR_kWh",
-        "LD50_mg_kg", "cycles_tested", "capacity_retention_pct", "cycling_note", "thermal_conductivity_W_mK", "thermal_conductivity_note"]
+        "LD50_mg_kg", "price_EUR_m3_material", "cycles_tested", "capacity_retention_pct", "cycling_note", "thermal_conductivity_W_mK", "thermal_conductivity_note"]
 
 
 def main():
@@ -25,7 +25,7 @@ def main():
     t = (ROOT / "explorer" / "template.html").read_text(encoding="utf-8")
     body = (t.replace("__DATA__", json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
              .replace("__REFS__", json.dumps(refs, ensure_ascii=False, separators=(",", ":")))
-             .replace("__DATE__", "2026-11-11"))
+             .replace("__DATE__", "2026-11-11 to 2026-12-24"))
     (ROOT / "explorer" / "explorer_body.html").write_text(body, encoding="utf-8")
     full = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'

@@ -31,6 +31,14 @@ def main():
     out = db.merge(h, on="id", how="left").merge(cost[["id", "price_EUR_kg", "price_EUR_MJ", "LD50_mg_kg", "price_note"]], on="id", how="left")
     out["price_EUR_kWh"] = (out.price_EUR_MJ * 3.6).round(2)
     out["cost_source"] = out.price_EUR_kg.notna().map({True: "Donkers et al. 2017 Table 3 (2017 prices) [R13]", False: ""})
+    t32 = D / "cost_task32_2014.csv"
+    if t32.exists():  # IEA SHC Task 32 prototype material costs (EUR per m3 of material), Kalaiselvam 2014 Table 6.3 [R23]
+        c2 = pd.read_csv(t32).set_index("id")
+        out["price_EUR_m3_material"] = out.id.map(c2.material_cost_EUR_m3)
+        fill = out.price_EUR_kWh.isna() & out.id.isin(c2.index)
+        out.loc[fill, "price_EUR_kWh"] = out.loc[fill, "id"].map(c2.price_EUR_kWh)
+        out.loc[fill, "price_note"] = out.loc[fill, "id"].map(c2.price_note)
+        out.loc[fill, "cost_source"] = "IEA SHC Task 32 prototype material cost (2009 review, via Kalaiselvam 2014 Table 6.3) [R23]"
     out["hazard_source"] = out.hazard_compound.notna().map({True: "PubChem GHS Classification, retrieved 2026-11-11", False: ""})
     out["pubchem_cid"] = out.pubchem_cid.astype("Int64")
     out.to_csv(D / "material_safety_cost.csv", index=False)
