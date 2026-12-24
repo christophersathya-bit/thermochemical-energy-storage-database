@@ -1,0 +1,3 @@
+mode,storage_capacity_kWh,max_output_kW,electrical_COP,thermal_efficiency_pct
+Cooling,60,10/20,77,68
+Heating,76,25,96,160
