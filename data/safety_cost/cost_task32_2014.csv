@@ -1,0 +1,7 @@
+id,prototype,material,material_cost_EUR_m3,ED_material_kWh_m3,price_EUR_kWh,price_note
+L05,TCA (ClimateWell),LiCl/water,3600,253,14.23,"TCA three-phase LiCl absorption prototype; cost per m3 of storage material, divided by material energy density"
+P03,NaOH closed absorption,NaOH/water,250,250,1.0,cost per m3 of material / material energy density
+P02,Modestore,Silica gel/water,4300,50,86.0,cost per m3 of material / material energy density
+P01,SPF,Zeolite 13X/water,2000-3000,180,13.89,"printed as '2-3000 EUR/m3', read as 2000-3000; midpoint 2500 EUR/m3 used"
+P05,Monosorp,Zeolite 4A/water,2500-3500,160,18.75,"estimate for extruded zeolite 4A (footnote a); midpoint 3000 EUR/m3 used"
+S01,ECN,MgSO4·7H2O,4870,420,11.6,"ECN experimental density ~420 kWh/m3 for MgSO4·6H2O -> MgSO4·0.2H2O (differs from the 7->1 reaction of this entry)"
