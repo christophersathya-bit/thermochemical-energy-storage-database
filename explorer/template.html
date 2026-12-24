@@ -177,7 +177,7 @@ footer{color:var(--muted);font-size:.84rem;display:grid;gap:6px;max-width:90ch}
 </section>
 
 <footer>
-  <div>Sources: NIST-JANAF, NBS tables and 20 papers (see <code>data/references.csv</code> in the repository). Prices: Donkers et al. 2017, Table 3 (2017 bulk prices). Hazards: PubChem GHS classification (majority of ECHA notifications), retrieved __DATE__.</div>
+  <div>Sources: NIST-JANAF, NBS tables and the papers listed (see <code>data/references.csv</code> in the repository). Prices: Donkers et al. 2017, Table 3 (2017 bulk prices) and IEA SHC Task 32 prototype material costs (via Kalaiselvam & Parameshwaran 2014). Hazards: PubChem GHS classification (majority of ECHA notifications), retrieved __DATE__.</div>
   <div>Energy densities are given on different bases (crystal, bed, solution); the basis is shown with each value. Temperatures are equilibrium, charging or heat-release values depending on the source; the basis is shown in the details.</div>
 </footer>
 </div>
@@ -216,7 +216,7 @@ const $ = id => document.getElementById(id);
 
 /* ---------- header ---------- */
 (function(){
-  const n=DATA.length, v=DATA.filter(verified).length, p=DATA.filter(d=>d.price_EUR_kg!=null).length, h=DATA.filter(d=>d.GHS_signal_word).length;
+  const n=DATA.length, v=DATA.filter(verified).length, p=DATA.filter(d=>d.price_EUR_kWh!=null).length, h=DATA.filter(d=>d.GHS_signal_word).length;
   $("stats").innerHTML = `<span><b>${n}</b> materials</span><span><b>${GROUPS.length}</b> material groups</span><span><b>${v}</b> checked against a source</span><span><b>${h}</b> with hazard class</span><span><b>${p}</b> with price</span><span><b>${Object.keys(REFS).length}</b> references</span>`;
 })();
 
@@ -237,7 +237,7 @@ function filtered(){
     if(d.T_operating_C!=null && (d.T_operating_C<tmin || d.T_operating_C>tmax)) return false;
     if($("onlyver").checked && !verified(d)) return false;
     if($("nodanger").checked && d.GHS_signal_word==="Danger") return false;
-    if($("haveprice").checked && d.price_EUR_kg==null) return false;
+    if($("haveprice").checked && d.price_EUR_kWh==null) return false;
     return true;
   });
 }
@@ -310,7 +310,7 @@ function warnings(d, opts={}){
   if(/T_eq at 1 bar|turning T at 1 bar/.test(d.T_basis||"")) w.push(["warn","Temperature is the 1-bar equilibrium (turning) value; practical charging needs a margin above it"]);
   if(/heat-release/.test(d.T_basis||"")) w.push(["warn","Only the heat-release temperature is reported; charging temperature unknown"]);
   if(!verified(d)) w.push(["warn","Data not yet re-checked against the primary source"]);
-  if(d.price_EUR_kWh!=null) w.push([d.price_EUR_kWh>15?"warn":"ok", `Material cost ≈ €${fmt(d.price_EUR_kWh)} per kWh stored (2017 bulk price; DOE target for the full composite: < $15/kWh)`]);
+  if(d.price_EUR_kWh!=null) w.push([d.price_EUR_kWh>15?"warn":"ok", `Material cost ≈ €${fmt(d.price_EUR_kWh)} per kWh stored (${d.price_EUR_kg!=null?"2017 bulk price":"IEA Task 32 prototype material cost"}; DOE target for the full composite: < $15/kWh)`]);
   return w;
 }
 function refLinks(ids){ return (ids||"").split(";").filter(Boolean).map(r=>{const x=REFS[r.trim()]; return x?`<a href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.cite)}">${r.trim()}</a>`:esc(r);}).join(", "); }
@@ -323,7 +323,7 @@ function detail(d){
     ["Density (discharged)",d.density_discharged_g_cm3!=null?`${fmt(d.density_discharged_g_cm3)} g/cm³`:"–"],["Cp at 298 K",d.Cp298_discharged_J_kgK!=null?`${fmt(d.Cp298_discharged_J_kgK,0)} J/(kg·K)`:"–"],
     ["Volume change",d.volume_decrease_pct!=null?`−${fmt(d.volume_decrease_pct,0)} %`:(d.volume_change_calc_pct!=null?`${fmt(d.volume_change_calc_pct,0)} % (calc.)`:"–")],["Deliquescence RH",d.DRH_pct!=null?`${fmt(d.DRH_pct,0)} %`:"–"],
     ["Cycles tested",d.cycles_tested!=null?`${fmt(d.cycles_tested,0)}${d.capacity_retention_pct!=null?` · ${fmt(d.capacity_retention_pct,0)} % retained`:""}`:"–"],["Thermal conductivity",d.thermal_conductivity_W_mK!=null?`${fmt(d.thermal_conductivity_W_mK,3)} W/(m·K)`:"–"],
-    ["Price",d.price_EUR_kg!=null?`€${fmt(d.price_EUR_kg)}/kg · €${fmt(d.price_EUR_kWh)}/kWh`:"not sourced"],["Cycling",d.cyclability||"–"],["Working gas",d.working_gas||"–"],["Oral LD50",d.LD50_mg_kg!=null?`${fmt(d.LD50_mg_kg,0)} mg/kg`:"–"]];
+    ["Price",d.price_EUR_kg!=null?`€${fmt(d.price_EUR_kg)}/kg · €${fmt(d.price_EUR_kWh)}/kWh`:(d.price_EUR_kWh!=null?`€${fmt(d.price_EUR_kWh)}/kWh (€${d.price_EUR_m3_material}/m³ material)`:"not sourced")],["Cycling",d.cyclability||"–"],["Working gas",d.working_gas||"–"],["Oral LD50",d.LD50_mg_kg!=null?`${fmt(d.LD50_mg_kg,0)} mg/kg`:"–"]];
   el.innerHTML = `<div class="charthead"><div><span class="label">${d.id} · ${esc(g.name)} · ${esc(d.mechanism)}</span><h2>${esc(d.name)}</h2></div><div class="row">${verPill(d)} ${hazPill(d)} <button class="btn ghost" type="button" id="closedetail">Close</button></div></div>
     <div class="reaction">${esc(d.reaction)}</div>
     <div class="kv">${kv.map(([k,v])=>`<div><span class="label">${k}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>
